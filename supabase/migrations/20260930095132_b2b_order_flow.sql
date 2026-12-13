@@ -1,6 +1,6 @@
 begin;
 create table public.b2b_payment_settings(id boolean primary key default true check(id), iban text not null, beneficiary text not null, bank text not null default '');
-insert into public.b2b_payment_settings(iban,beneficiary,bank) values('RO1111111111111','ToyLogix (date demonstrative)','Cont demonstrativ');
+insert into public.b2b_payment_settings(iban,beneficiary,bank) values('','','');
 alter table public.b2b_payment_settings enable row level security;
 revoke all on public.b2b_payment_settings from public,anon,authenticated;
 grant all on public.b2b_payment_settings to service_role;

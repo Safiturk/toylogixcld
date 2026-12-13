@@ -508,7 +508,7 @@ export default function Storefront({
                     <strong>Idei mici. Oportunitati mari.</strong>
                     <p>Descopera urmatoarele favorite ale magazinului tau.</p>
                   </div>
-                  <span className={s.promoLabel}>COLECTIA TOYLOGIX</span>
+                  <span className={s.promoLabel}>COLECTIA TOYLOGIXCLD</span>
                 </aside>
               )}
               <h2 id="catalog-title" className={s.screenReader}>

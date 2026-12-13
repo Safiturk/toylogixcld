@@ -42,6 +42,8 @@ test('empty installation applies every migration and securely bootstraps the fir
   }
   assert.equal((await db.query('select count(*)::int n from public.utilizatori')).rows[0].n,0);
   assert.deepEqual((await db.query('select id from storage.buckets order by id')).rows.map(r=>r.id),['order-receipts','product-images']);
+  assert.equal((await db.query("select prosecdef from pg_proc where oid='public.record_stock_movement(bigint,public.stock_movement_type,integer,text,text,uuid)'::regprocedure")).rows[0].prosecdef,false);
+  await db.exec("insert into storage.objects values('product-images','products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.png')");
   // An ordinary registration starts pending, never admin.
   await db.query('insert into auth.users(id,email) values($1,$2)',[admin,'maintainer@example.invalid']);
   const bootstrap=(await read('supabase/bootstrap-admin.sql')).replace('00000000-0000-0000-0000-000000000000',admin);
@@ -70,6 +72,7 @@ test('empty installation applies every migration and securely bootstraps the fir
   assert.equal((await db.query('select * from public.produse')).rows.length,0);
   await login(admin,'aal2',session);
   assert.equal((await db.query('select public.toylogix_is_admin() ok')).rows[0].ok,true);
+  assert.equal((await db.query("select * from storage.objects where bucket_id='product-images'")).rows.length,1);
   const product=(await db.query('select id from public.produse order by id limit 1')).rows[0].id;
   await db.query("select public.record_stock_movement($1,'stock_in',10,'Demo opening stock',null,null)",[product]);
   await db.exec('reset role');
@@ -83,6 +86,7 @@ test('empty installation applies every migration and securely bootstraps the fir
   await db.query("update public.utilizatori set status='approved' where auth_user_id=$1",[customer]);
   await login(customer,'aal1',customerSession);
   assert.equal((await db.query('select * from public.produse')).rows.length,2);
+  assert.equal((await db.query("select * from storage.objects where bucket_id='product-images'")).rows.length,0);
   await assert.rejects(db.exec("update public.produse set stoc_actual=999"),/permission denied/);
   await db.exec('reset role; set role anon');
   await assert.rejects(db.exec('select * from public.utilizatori'),/permission denied/);

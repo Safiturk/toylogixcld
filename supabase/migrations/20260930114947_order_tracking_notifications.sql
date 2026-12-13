@@ -1,7 +1,4 @@
 begin;
-update public.b2b_payment_settings set iban='RO49 BTRL 0000 1234 5678 9001',beneficiary=case when beneficiary='ToyLogix (date demonstrative)' then 'ToyLogix' else beneficiary end,bank=case when bank='Cont demonstrativ' then 'Banca Transilvania' else bank end where id;
--- Replace the old demonstration details only on open, unpaid orders.
-update public.b2b_orders set bank_iban='RO49 BTRL 0000 1234 5678 9001',bank_beneficiary=case when bank_beneficiary='ToyLogix (date demonstrative)' then 'ToyLogix' else bank_beneficiary end,bank_name=case when bank_name='Cont demonstrativ' then 'Banca Transilvania' else bank_name end where bank_iban='RO1111111111111' and status in ('pending_review','awaiting_payment','payment_under_review');
 create table public.b2b_notification_reads(user_id uuid primary key references auth.users(id) on delete cascade,seen_at timestamptz not null default now());
 alter table public.b2b_notification_reads enable row level security;
 revoke all on public.b2b_notification_reads from public,anon,authenticated;

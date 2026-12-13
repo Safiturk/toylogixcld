@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:concurrency": "node tests/integration/stock-concurrency.mjs",
+    "test:hosted": "node --env-file=.env.local tests/integration/hosted-smoke.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "db:bundle": "node scripts/bundle-install.mjs"
   },

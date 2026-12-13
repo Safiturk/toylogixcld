@@ -173,7 +173,7 @@ export default function CartPage() {
         </div>
         <div className={s.heading}>
           <div>
-            <p className={s.muted}>TOYLOGIX · PARTENERI B2B</p>
+            <p className={s.muted}>TOYLOGIXCLD · PARTENERI B2B</p>
             <h1>Cosul meu / Cerere de comanda</h1>
           </div>
           {cart.lines.length > 0 && (

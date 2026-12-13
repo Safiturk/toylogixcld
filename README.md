@@ -51,6 +51,11 @@ application migration to an empty PostgreSQL schema with modeled Supabase servic
 it also checks profile bootstrap and access boundaries. Full Supabase Auth/Storage
 integration requires the local stack or a new staging project.
 
+A separate hosted Supabase installation has also passed the opt-in live API
+suite, including real confirmation tokens, TOTP, image/receipt uploads, order
+idempotency and stock confirmation. See [validation details](docs/validation.md).
+The live suite is not run in CI and must only target a disposable new staging project.
+
 ## Documentation and contributions
 
 - [Installation and first administrator](docs/setup.md)

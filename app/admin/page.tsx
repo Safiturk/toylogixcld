@@ -761,7 +761,7 @@ export default function AdminDashboard() {
           <section className={formStyles.card}>
             <div className={formStyles.heading}>
               <div>
-                <p className={formStyles.eyebrow}>TOYLOGIX / CATALOG</p>
+                <p className={formStyles.eyebrow}>TOYLOGIXCLD / CATALOG</p>
                 <h2 className="text-xl font-bold text-slate-800">
                   {editingId
                     ? "Editare Produs Existent"

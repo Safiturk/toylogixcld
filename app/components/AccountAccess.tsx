@@ -273,7 +273,7 @@ export default function AccountAccess({ mode }: { mode: Mode }) {
         </section>
         <section className={s.card} aria-labelledby="access-title">
           <div className={s.cardTop}>
-            <span className={s.eyebrow}>CONTUL TAU TOYLOGIX</span>
+            <span className={s.eyebrow}>CONTUL TAU TOYLOGIXCLD</span>
             <svg
               width="20"
               height="20"

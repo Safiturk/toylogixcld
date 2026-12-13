@@ -126,4 +126,30 @@ Keep the same environment for build and runtime; public settings are bundled at
 build time. Before using a hosted instance, exercise email confirmation, first
 admin bootstrap, MFA, customer approval, image upload, private receipt access,
 order creation and payment confirmation with synthetic records in the new project.
-This distribution's included automated checks do not claim a live hosted deployment.
+See validation.md for the dedicated hosted regression results. A public application
+website is separate from this local application and hosted backend setup.
+
+## Optional live staging regression
+
+The hosted suite mutates only a deliberately selected new project and the local
+application on port 3001. It refuses existing accounts/inventory, except for
+explicitly opted-in retained synthetic test history. Never use a production ref.
+With the app running and .env.local pointing to the new staging project:
+
+```powershell
+$env:RUN_HOSTED_SMOKE='1'
+$env:HOSTED_TEST_PROJECT_REF='YOUR_NEW_STAGING_PROJECT_REF'
+npm run test:hosted
+```
+
+It generates email confirmation links without sending email, verifies real
+tokens, enrolls real TOTP, and exercises Auth, Storage, PDFs and order endpoints.
+It disables and demotes its random-password test accounts, clears synthetic bank
+settings, and retains clearly labeled audit/order/stock records. Results are saved
+under ignored tmp/. Repeating in the same disposable project requires
+HOSTED_TEST_ALLOW_SYNTHETIC_HISTORY=1 and rejects non-test or active existing users.
+
+For installations imported through SQL Editor, keep managing them through SQL
+Editor unless you deliberately reconcile the applied migration history with the
+CLI's migration repair command before using CLI pushes. The SQL bundle installs
+the schema; it does not invent CLI migration-history entries.

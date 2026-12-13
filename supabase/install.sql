@@ -996,7 +996,7 @@ commit;
 -- Migration: 20260930095132_b2b_order_flow.sql
 begin;
 create table public.b2b_payment_settings(id boolean primary key default true check(id), iban text not null, beneficiary text not null, bank text not null default '');
-insert into public.b2b_payment_settings(iban,beneficiary,bank) values('RO1111111111111','ToyLogix (date demonstrative)','Cont demonstrativ');
+insert into public.b2b_payment_settings(iban,beneficiary,bank) values('','','');
 alter table public.b2b_payment_settings enable row level security;
 revoke all on public.b2b_payment_settings from public,anon,authenticated;
 grant all on public.b2b_payment_settings to service_role;
@@ -1112,9 +1112,6 @@ commit;
 
 -- Migration: 20260930114947_order_tracking_notifications.sql
 begin;
-update public.b2b_payment_settings set iban='RO49 BTRL 0000 1234 5678 9001',beneficiary=case when beneficiary='ToyLogix (date demonstrative)' then 'ToyLogix' else beneficiary end,bank=case when bank='Cont demonstrativ' then 'Banca Transilvania' else bank end where id;
--- Replace the old demonstration details only on open, unpaid orders.
-update public.b2b_orders set bank_iban='RO49 BTRL 0000 1234 5678 9001',bank_beneficiary=case when bank_beneficiary='ToyLogix (date demonstrative)' then 'ToyLogix' else bank_beneficiary end,bank_name=case when bank_name='Cont demonstrativ' then 'Banca Transilvania' else bank_name end where bank_iban='RO1111111111111' and status in ('pending_review','awaiting_payment','payment_under_review');
 create table public.b2b_notification_reads(user_id uuid primary key references auth.users(id) on delete cascade,seen_at timestamptz not null default now());
 alter table public.b2b_notification_reads enable row level security;
 revoke all on public.b2b_notification_reads from public,anon,authenticated;
@@ -1171,3 +1168,38 @@ commit;
 
 -- Migration: 20260930121919_order_worker_access.sql
 grant usage on schema private to service_role;
+
+
+-- Migration: 20261213162736_tighten_api_surface.sql
+-- Preserve the guarded stock transaction behind a non-exposed schema.
+-- The public RPC remains a SECURITY INVOKER wrapper with the same signature.
+begin;
+alter function public.record_stock_movement(bigint,public.stock_movement_type,integer,text,text,uuid)
+  set schema private;
+create function public.record_stock_movement(
+  p_product_id bigint, p_movement_type public.stock_movement_type,
+  p_quantity integer, p_reason text, p_notes text default null, p_reversal_of uuid default null
+) returns public.stock_movements
+language sql security invoker set search_path='' as $$
+  select private.record_stock_movement(p_product_id,p_movement_type,p_quantity,p_reason,p_notes,p_reversal_of);
+$$;
+revoke all on function public.record_stock_movement(bigint,public.stock_movement_type,integer,text,text,uuid)
+  from public,anon,authenticated;
+grant execute on function public.record_stock_movement(bigint,public.stock_movement_type,integer,text,text,uuid)
+  to authenticated;
+-- Public object URLs still serve catalog images. Only admins may list metadata.
+drop policy product_images_read on storage.objects;
+create policy product_images_read on storage.objects for select to authenticated
+  using(bucket_id='product-images' and public.toylogix_is_admin());
+-- Evaluate session-constant authorization helpers once per statement.
+alter policy order_read on public.b2b_orders
+  using((select public.toylogix_is_approved()) and (user_id=(select auth.uid()) or (select public.toylogix_is_admin())));
+alter policy notification_reads_select on public.b2b_notification_reads
+  using(user_id=(select auth.uid()) and (select public.toylogix_is_approved()));
+alter policy notification_reads_insert on public.b2b_notification_reads
+  with check(user_id=(select auth.uid()) and (select public.toylogix_is_approved()));
+alter policy notification_reads_update on public.b2b_notification_reads
+  using(user_id=(select auth.uid()) and (select public.toylogix_is_approved()))
+  with check(user_id=(select auth.uid()) and (select public.toylogix_is_approved()));
+notify pgrst, 'reload schema';
+commit;

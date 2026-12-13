@@ -1,9 +1,11 @@
 # Claude for Open Source: application draft
 
-Publish this independent distribution under its own GitHub repository before
-using a repository URL in the form. Do not use the original ToyLogix URL as if
-it hosted these changes. Repository publication and an actual Supabase staging
-deployment are separate actions and have not been performed by preparing files.
+Repository: https://github.com/Safiturk/toylogixcld
+
+This distribution is published separately from the original ToyLogix repository.
+A dedicated new Supabase project has been installed and tested with synthetic
+accounts using real Auth, TOTP, Storage, order APIs and PostgreSQL permissions.
+The application runs locally; a public application website has not been deployed.
 
 ## Project description (English)
 
@@ -29,6 +31,8 @@ open-source community.
 - Verify that you own the application source rights covered by the MIT license.
 - Confirm the new repository contains LICENSE and no production configuration.
 - Complete fresh Supabase Auth/Storage and browser smoke checks in a new project.
+- The hosted API smoke suite and signed-out browser check passed on 2026-12-13;
+  see validation.md for scope and remaining email-delivery limitations.
 - Add real adoption/contribution evidence only if you have it; leave unknown
   metrics unspecified. A license and reproducible setup do not guarantee acceptance.
 - Recheck current program terms and plan details on the official application page.

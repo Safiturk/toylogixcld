@@ -49,7 +49,7 @@ export default function CategoryDrawer({
       <div className={s.menuContent}>
         <header>
           <div>
-            <span className={s.eyebrow}>DESCOPERA TOYLOGIX</span>
+            <span className={s.eyebrow}>DESCOPERA TOYLOGIXCLD</span>
             <h2 id="category-menu-title">Categorii</h2>
           </div>
           <button
