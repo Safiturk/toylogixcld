@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include API keys, .env files, customer data or real payment receipts. For vulnerabilities, read SECURITY.md instead.'
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain the steps using a new local/staging database and synthetic records.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, browser and local/hosted Supabase; omit credentials and private project details.

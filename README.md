@@ -64,6 +64,8 @@ The live suite is not run in CI and must only target a disposable new staging pr
 - [Orders and optional notifications](docs/order-requests.md)
 - [Contributing](CONTRIBUTING.md)
 - [Program application draft](docs/claude-oss-application.md)
+- [Measured OpenSSF criticality status](docs/criticality.md)
+- [Release notes](CHANGELOG.md)
 
 ## License
 
