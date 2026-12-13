@@ -1,0 +1,27 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:55321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_ci_placeholder
+      NEXT_PUBLIC_ACCOUNT_HARDENING_ENABLED: 'true'
+      SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-not-a-credential
+      AUTH_RATE_LIMIT_SECRET: ci-placeholder-at-least-thirty-two-characters
+      AUTH_SITE_URL: http://localhost:3001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx --yes supabase@3.6.0 config validate
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:concurrency
+      - run: npm run build

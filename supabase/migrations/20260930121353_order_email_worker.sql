@@ -1,0 +1,3 @@
+-- toylogixcld: email delivery is an optional runtime integration.
+-- Credentials and destinations come from the Edge Function environment.
+-- No Vault, pg_net, pg_cron, or automatic outgoing jobs are required at install.
